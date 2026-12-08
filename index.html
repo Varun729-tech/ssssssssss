@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ซองกำลังใจ</title>
+<meta name="claude:search" content="หน้าเว็บสไตล์พิกเซล 8-bit สีสันสดใส เป็นซองจดหมายที่กดเปิดได้ มีดอกไม้พิกเซลโผล่ขึ้นมา และการ์ดข้อความ 3 ขั้น กดทีละครั้งเพื่อเปลี่ยนข้อความ แต่ละขั้นมีแอนิเมชันต่างกัน เช่น แฟลช คอนเฟตติ ดาว และเหรียญร่วง">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800&family=Press+Start+2P&display=swap">
+<style>
+:root{
+  --bg1:#A8E6FF;--bg2:#B9ECFF;--ink:#3A2A5E;--txt:#3A2A5E;
+  --pink:#FF8FB8;--pink2:#FFB3D1;--pink3:#FF6FA3;--lemon:#FFE45E;--mint:#7CF0B4;--grass:#4CCB82;--card:#fff;
+  --th:"Prompt","Sarabun",system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2A2158;--bg2:#31276A;--txt:#FFF1B8;--grass:#2F9E64;--mint:#4FD08C}}
+:root[data-theme="dark"]{--bg1:#2A2158;--bg2:#31276A;--txt:#FFF1B8;--grass:#2F9E64;--mint:#4FD08C}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;color:var(--txt);font-family:var(--th);
+  background:conic-gradient(var(--bg1) 25%,var(--bg2) 0 50%,var(--bg1) 0 75%,var(--bg2) 0) 0 0/40px 40px var(--bg1);overflow-x:hidden}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:240px 16px 110px;gap:44px}
+.ground{position:fixed;left:0;right:0;bottom:0;height:64px;background:linear-gradient(var(--ink) 0 6px,var(--mint) 6px 24px,var(--grass) 24px);z-index:0}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-14px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 28px,var(--mint) 28px 36px,transparent 36px 64px)}
+.star{position:fixed;z-index:0;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.env{position:relative;width:300px;height:200px;border:0;background:none;padding:0;cursor:pointer;perspective:900px;z-index:1;animation:wob 1.2s steps(1) infinite;font:inherit}
+.env.open{animation:none}
+.env:focus-visible{outline:4px dashed var(--lemon);outline-offset:14px}
+.env>span{display:block}
+@keyframes wob{50%{transform:translateY(-6px)}}
+.back{position:absolute;inset:0;background:var(--pink3);border:4px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink)}
+.card{position:absolute;left:20px;right:20px;bottom:10px;height:170px;z-index:2;background:var(--card);border:4px solid var(--ink);border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 14px;color:var(--ink);text-align:center;
+  transition:transform .7s steps(7) .5s}
+.open .card{transform:translateY(-120px)}
+.env>.card{display:flex}
+.card h2{margin:0;font:400 12px/1.8 "Press Start 2P",var(--th);text-wrap:balance}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+.t1{font-size:20px!important;color:#FF3D7F;text-shadow:2px 2px 0 var(--lemon);animation:a1 .4s steps(4) both;animation-delay:var(--base,0s)}
+.t2{animation:a2 .4s steps(4) both}
+.t3{animation:a3 .4s steps(4) both}
+@keyframes a1{from{opacity:0}to{opacity:1}}
+@keyframes a2{from{opacity:0}to{opacity:1}}
+@keyframes a3{from{opacity:0}to{opacity:1}}
+.dots{display:flex;gap:8px}
+.dots i{width:12px;height:12px;border:3px solid var(--ink);background:#fff}
+.dots i.on{background:var(--pink3)}
+.fw,.flap{position:absolute;filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))}
+.fw{inset:0;z-index:4}
+.front{position:absolute;inset:0;background:var(--pink2);clip-path:path('M0 14L0 184Q0 200 16 200L284 200Q300 200 300 184L300 14Q300 0 285 12L175 100Q150 120 125 100L15 12Q0 0 0 14Z')}
+.flap{left:0;right:0;top:0;height:120px;z-index:5;transform-origin:top;transition:transform .5s steps(5),z-index 0s .25s}
+.flap i{display:block;height:100%;background:var(--pink);clip-path:path('M14 0L286 0Q300 0 285 12L175 100Q150 120 125 100L15 12Q0 0 14 0Z');transition:background 0s .25s}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .flap i{background:#E9558F}
+.seal{position:absolute;left:calc(50% - 27px);top:96px;z-index:6;pointer-events:none}
+.open .seal{display:none}
+.fl{position:absolute;bottom:14px;z-index:1;transition:transform 1s steps(10) calc(var(--i) * .1s + .6s)}
+.open .fl{transform:translateY(var(--r))}
+.fl svg{display:block}
+.open .fl svg{animation:sway 1.2s steps(1) infinite calc(var(--i) * .25s)}
+@keyframes sway{50%{transform:translateX(3px)}}
+.pf{position:absolute;left:50%;top:30%;width:10px;height:10px;z-index:8;pointer-events:none;opacity:0;animation:burst .9s steps(9) both}
+@keyframes burst{0%{opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.hrt{position:fixed;bottom:70px;z-index:2;pointer-events:none;animation:rise 5s steps(25) forwards}
+@keyframes rise{to{transform:translateY(-95vh);opacity:0}}
+.coin{position:fixed;top:-40px;z-index:9;pointer-events:none;animation:fall 3s steps(30) both}
+.coin svg{display:block;animation:spin .6s steps(1) infinite}
+@keyframes fall{to{transform:translateY(115vh)}}
+@keyframes spin{25%{transform:scaleX(.5)}50%{transform:scaleX(.15)}75%{transform:scaleX(.5)}}
+.zap{position:fixed;inset:0;background:var(--lemon);z-index:20;pointer-events:none;animation:zap .3s steps(3) forwards}
+@keyframes zap{0%{opacity:.55}100%{opacity:0}}
+
+.hint{text-align:center;margin:0;font:700 18px/1.6 var(--th);z-index:1}
+.hint span{display:block;font-size:14px;font-weight:500}
+.hint span::before{content:"▼ ";animation:blink 1s steps(1) infinite}
+.more{display:none;z-index:1}
+.opened .hint{display:none}
+.opened .more{display:block}
+.btn{font:700 16px var(--th);color:var(--ink);background:var(--lemon);border:4px solid var(--ink);padding:10px 22px;cursor:pointer;box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+@media (max-width:360px){.stage{zoom:.85}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div>
+<main>
+  <div class="stage">
+    <button class="env" id="env" aria-expanded="false" aria-label="เปิดซองจดหมาย">
+      <span class="back"></span>
+      <span id="fls"></span>
+      <span class="card">
+        <h2 id="txt">FIGHTING!</h2>
+      </span>
+      <span class="fw"><span class="front"></span></span>
+      <span class="flap"><i></i></span>
+      <span class="seal" id="seal"></span>
+    </button>
+  </div>
+  <p class="hint"><b>มีจดหมายส่งมาถึงเธอ</b><span>แตะที่ซองเพื่อเปิดเลย</span></p>
+  <div class="more"><button class="btn" id="more">ต่อไป</button></div>
+</main>
+<script>
+const INK="#3A2A5E";
+function px(rows,map,s){
+  const h=rows.length,w=rows[0].length,g=[];
+  for(let y=0;y<h+2;y++){g.push([]);for(let x=0;x<w+2;x++){const c=rows[y-1]&&rows[y-1][x-1];g[y].push(c&&c!=="."?c:".")}}
+  const f=(y,x)=>g[y]&&g[y][x]&&g[y][x]!=="."&&g[y][x]!=="O";
+  let r="";
+  for(let y=0;y<h+2;y++)for(let x=0;x<w+2;x++){
+    let c=g[y][x];
+    if(c==="."&&(f(y-1,x)||f(y+1,x)||f(y,x-1)||f(y,x+1)))c="O";
+    if(c!==".")r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==="O"?INK:map[c]}"/>`;
+  }
+  return `<svg width="${(w+2)*s}" height="${(h+2)*s}" viewBox="0 0 ${w+2} ${h+2}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
+const HEART=[".RW.RR.","RRRRRRR","RRRRRRR",".RRRRR.","..RRR..","...R..."];
+const STAR=["..Y..",".YYY.","YYYYY",".YYY.","..Y.."];
+const COIN=[".YYY.","YWYDY","YWYDY","YYDDY",".YYY."];
+const FLOWER=[".PP.PP.","PWPPPPP","PPPCPPP","PPPPPPP",".PP.PP.","...S...","...S...",".GGS...","...SGG.","...S...","...S..."];
+const PAL=[["#FF6FA3","#FFE45E"],["#FFE45E","#FF6FA3"],["#7CC8FF","#FFE45E"],["#C3A6FF","#FFE45E"],["#FF9A5C","#FFFFFF"]];
+const X=[8,66,129,192,250],R=[-272,-300,-282,-298,-268];
+const $=id=>document.getElementById(id);
+$("fls").innerHTML=PAL.map((p,i)=>
+  `<span class="fl" style="left:${X[i]}px;--r:${R[i]}px;--i:${i}">${px(FLOWER,{P:p[0],C:p[1],W:"#fff",S:"#2FA866",G:"#7CF0B4"},6)}</span>`).join("");
+const heart=(c,s)=>px(HEART,{R:c,W:"#fff"},s);
+const star=s=>px(STAR,{Y:"#FFD23F"},s);
+const coin=s=>px(COIN,{Y:"#FFD23F",W:"#fff",D:"#FF9A1F"},s);
+$("seal").innerHTML=heart("#FF3D7F",6);
+for(let i=0;i<9;i++){
+  const d=document.createElement("div");d.className="star";
+  d.style.left=(Math.random()*94)+"vw";d.style.top=(Math.random()*60)+"vh";d.style.animationDelay=(Math.random()*1.6)+"s";
+  d.innerHTML=px(STAR,{Y:"#FFE45E"},3);document.body.appendChild(d);
+}
+const TEXT=["FIGHTING!","Look at you working so hard!","Come claim your reward right here when you're done."];
+const env=$("env"),h=$("txt"),more=$("more");
+let step=0,timer=null;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function drop(html,cls,left,delay){
+  const e=document.createElement("div");e.className=cls;e.style.left=left+"vw";if(delay)e.style.animationDelay=delay+"s";
+  e.innerHTML=html;document.body.appendChild(e);e.addEventListener("animationend",()=>e.remove());
+}
+function burst(delay){
+  const cols=["#FF6FA3","#FFE45E","#7CC8FF","#C3A6FF","#7CF0B4","#FF9A5C"];
+  for(let i=0;i<30;i++){
+    const e=document.createElement("span");e.className="pf";
+    const a=Math.random()*Math.PI,r=90+Math.random()*150;
+    e.style.cssText=`background:${cols[i%6]};--dx:${Math.cos(a)*r*(Math.random()<.5?-1:1)}px;--dy:${-Math.sin(a)*r-50}px;animation-delay:${delay+Math.random()*.3}s`;
+    env.appendChild(e);e.addEventListener("animationend",()=>e.remove());
+  }
+}
+function floatHeart(){drop(heart(["#FF6FA3","#FF3D7F","#C3A6FF","#FFE45E"][Math.floor(rnd(0,4))],3+Math.floor(rnd(0,2))),"hrt",rnd(2,94))}
+function zap(){const z=document.createElement("div");z.className="zap";document.body.appendChild(z);z.addEventListener("animationend",()=>z.remove())}
+const fx=[
+  ()=>{zap();burst(0)},                                   // FIGHTING: flash + punch + confetti
+  ()=>{for(let i=0;i<16;i++)setTimeout(()=>drop(star(3+Math.floor(rnd(0,3))),"hrt",rnd(2,94)),i*120)}, // proud: star shower
+  ()=>{burst(0);for(let i=0;i<26;i++)drop(coin(4),"coin",rnd(2,94),rnd(0,2))}  // reward: coin rain
+];
+function setStep(i,first){
+  step=i;let k=0;
+  h.className="t"+(i+1);h.style.setProperty("--base",first?"1.2s":"0s");
+  h.setAttribute("aria-label",TEXT[i]);
+  h.textContent=TEXT[i];
+  more.textContent=i<2?"ต่อไป":"เริ่มใหม่";
+  first?setTimeout(()=>env.classList.contains("open")&&fx[0](),1100):fx[i]();
+}
+function openEnv(){
+  env.classList.add("open");document.body.classList.add("opened");
+  env.setAttribute("aria-expanded","true");env.setAttribute("aria-label","การ์ดถัดไป");
+  setStep(0,true);timer=setInterval(floatHeart,1100);
+}
+function closeEnv(){
+  env.classList.remove("open");document.body.classList.remove("opened");
+  env.setAttribute("aria-expanded","false");env.setAttribute("aria-label","เปิดซองจดหมาย");
+  clearInterval(timer);
+}
+function next(){step<2?setStep(step+1):closeEnv()}
+env.addEventListener("click",()=>env.classList.contains("open")?(step<2&&next()):openEnv());
+more.addEventListener("click",next);
+</script>
+</body>
+</html>
